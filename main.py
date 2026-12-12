@@ -247,10 +247,21 @@ def draw(cv):
     cv.polygon([(906, 88), (828, 88), (828, 936), (906, 936)], MINT, alpha=120)
     cv.rrect(118, 88, 788, 848, 22, INK, alpha=0)  # no-op keeps order clear
 
+    # night closes in at the edges; only the bulb's pool is warm
+    cv.rect(118, 88, 788, 848, _rgb("#1c2a5e"), alpha=46)
+    cv.polygon([(118, 88), (300, 88), (210, 936), (118, 936)],
+               _rgb("#141f4a"), alpha=88)
+    cv.polygon([(906, 88), (724, 88), (814, 936), (906, 936)],
+               _rgb("#141f4a"), alpha=88)
     # bulb and its cone of light
-    cv.polygon([(512, 128), (240, 700), (784, 700)], _rgb("#ffe9a8"), alpha=52)
-    cv.ellipse(512, 140, 210, 92, _rgb("#ffedb3"), alpha=90)
-    outlined_ellipse(cv, 512, 132, 40, 30, _rgb("#fff7cf"), width=5)
+    cv.polygon([(512, 128), (240, 700), (784, 700)], _rgb("#ffe9a8"), alpha=66)
+    cv.ellipse(512, 140, 220, 96, _rgb("#ffedb3"), alpha=110)
+    for ra in (-0.9, -0.45, 0.0, 0.45, 0.9):
+        cv.line(512 + 52 * math.sin(ra), 132 + 40 * math.cos(ra) * 0.4,
+                512 + 86 * math.sin(ra), 132 + 62 * math.cos(ra) * 0.4,
+                7, GOLD, alpha=200)
+    outlined_ellipse(cv, 512, 132, 40, 30, _rgb("#ffe98a"), width=5)
+    cv.ellipse(500, 122, 14, 9, WHITE, alpha=220)
     cv.rect(496, 92, 32, 18, STEEL_D)
 
     # wall clock: three o'clock sharp
@@ -272,22 +283,27 @@ def draw(cv):
     outlined_rrect(cv, 700, 218, 52, 84, 16, RED, width=5)
     cv.polygon([(712, 218), (740, 218), (734, 190), (718, 190)], RED)
     eyes(cv, 726, 258, 13, 8, lid=0.85)
-    text(cv, "3:00", 806, 150, 5, INK)
+    # a crescent moon sticker on the fridge wall: it is the middle
+    # of the night and everyone here knows it
+    cv.circle(826, 176, 34, GOLD)
+    cv.circle(844, 164, 30, _rgb("#e9dcba"))
 
     # ---- Judge Milk, centre stage behind the bench
     # gable top + carton body
     outline_poly(cv, [(414, 330), (512, 262), (610, 330)], WHITE, width=6)
     outlined_rrect(cv, 414, 322, 196, 248, 14, WHITE, width=6)
-    cv.rect(414, 500, 196, 70, MILK_BLUE)
-    text(cv, "MILK", 462, 522, 6, WHITE)
+    cv.rect(414, 494, 196, 76, MILK_BLUE)
+    text(cv, "MILK", 466, 508, 5, WHITE)
     # judge's wig: rows of curls over the gable and down both sides
     for wx, wy in ((430, 300), (472, 278), (512, 270), (552, 278), (594, 300),
                    (418, 344), (606, 344), (414, 392), (610, 392),
                    (420, 440), (604, 440)):
         outlined_ellipse(cv, wx, wy, 30, 28, GREY_WIG, width=5)
     cv.ellipse(512, 292, 62, 30, GREY_WIG)
-    # stern face, glaring down at the defendant (lower left)
-    brows(cv, 512, 398, 40, 52, 13)
+    # stern face, glaring down at the defendant (lower left):
+    # brows slope down toward the middle, unmistakably cross
+    cv.line(446, 388, 498, 412, 10, INK)
+    cv.line(578, 388, 526, 412, 10, INK)
     eyes(cv, 512, 428, 40, 21, look_x=-8, look_y=7, lid=0.34)
     cv.line(478, 486, 546, 486, 9, INK)          # flat, unimpressed mouth
     cv.ellipse(448, 470, 20, 12, PINK, alpha=150)
@@ -297,12 +313,16 @@ def draw(cv):
     cv.line(604, 520, 692, 438, 26, WHITE)
     cv.line(604, 520, 692, 438, 26, INK, alpha=0)
     cv.circle(696, 434, 20, WHITE)
-    cv.arc(696, 434, 74, -2.5, -1.2, 7, INK, alpha=170)
-    cv.arc(696, 434, 102, -2.45, -1.35, 7, INK, alpha=110)
-    outline_poly(cv, [(700, 420), (792, 330), (818, 356), (726, 452)],
+    # carrot gavel: fat head, tapering to the fist, green top flying
+    outline_poly(cv, [(688, 446), (776, 322), (824, 354), (722, 466)],
                  _rgb("#f07f24"), width=6)
-    for gx, gy in ((806, 338), (830, 322), (822, 356)):
-        cv.line(800, 344, gx, gy, 11, PICKLE)
+    cv.line(752, 362, 788, 392, 8, _rgb("#c75b12"))
+    cv.line(724, 400, 756, 428, 8, _rgb("#c75b12"))
+    for gx, gy in ((812, 330), (842, 318), (838, 352), (820, 300)):
+        cv.line(798, 338, gx, gy, 12, PICKLE)
+    # motion arcs trailing the swing, clear of the wig
+    cv.arc(712, 452, 118, -1.15, -0.45, 7, INK, alpha=150)
+    cv.arc(712, 452, 148, -1.05, -0.55, 7, INK, alpha=95)
     # other arm planted on the bench
     cv.line(420, 520, 356, 566, 26, WHITE)
     cv.circle(352, 570, 19, WHITE)
@@ -319,9 +339,10 @@ def draw(cv):
     outlined_ellipse(cv, 806, 566, 44, 104, PICKLE, width=6)
     for bx, by in ((788, 510), (824, 548), (792, 606), (826, 636)):
         cv.circle(bx, by, 7, PICKLE_D)
-    brows(cv, 806, 512, 19, 30, 8, width=7)
+    cv.line(772, 506, 798, 518, 8, INK)
+    cv.line(840, 506, 814, 518, 8, INK)
     eyes(cv, 806, 538, 19, 12, look_x=-5, look_y=2, lid=0.3)
-    cv.arc(806, 578, 17, 0.35, math.pi - 0.35, 7, INK)   # frown
+    cv.arc(806, 592, 17, math.pi + 0.4, 2 * math.pi - 0.4, 7, INK)  # frown
     cv.line(766, 606, 846, 646, 17, PICKLE_D)
     cv.line(846, 606, 766, 646, 17, PICKLE_D)
 
@@ -348,13 +369,18 @@ def draw(cv):
                  _rgb("#f4f7f5"), width=7)
     cv.rect(146, 766, 258, 26, _rgb("#bcd8de"))
     cv.rect(168, 856, 214, 14, RED, alpha=200)
-    # guilty face looking up at the judge
-    brows(cv, 275, 806, 38, 44, -11)            # worried, raised inside
+    # guilty face looking up at the judge: brows raised in the middle
+    cv.line(216, 818, 262, 796, 9, INK)
+    cv.line(334, 818, 288, 796, 9, INK)
     eyes(cv, 275, 834, 38, 20, look_x=7, look_y=-8)
     cv.wave(246, 880, 58, 6, 8, INK, vertical=False)   # wobbly mouth
     for dx, dy in ((168, 806), (388, 796), (402, 842)):
         cv.polygon([(dx, dy - 22), (dx - 12, dy + 8), (dx + 12, dy + 8)], SWEAT)
         cv.circle(dx, dy + 8, 12, SWEAT)
+    # the evidence tag: three days past it, and everyone can smell it
+    outline_poly(cv, [(318, 884), (396, 884), (396, 922), (318, 922)],
+                 _rgb("#fff3b0"), width=4)
+    text(cv, "EXP", 330, 892, 3, RED)
 
     # ---- prosecutor: cheese wedge pointing at the defendant
     cv.ellipse(528, 922, 104, 18, INK, alpha=70)

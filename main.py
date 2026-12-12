@@ -248,17 +248,17 @@ def draw(cv):
     cv.rrect(118, 88, 788, 848, 22, INK, alpha=0)  # no-op keeps order clear
 
     # night closes in at the edges; only the bulb's pool is warm
-    cv.rect(118, 88, 788, 848, _rgb("#1c2a5e"), alpha=46)
+    cv.rect(118, 88, 788, 848, _rgb("#1c2a5e"), alpha=26)
     cv.polygon([(118, 88), (300, 88), (210, 936), (118, 936)],
-               _rgb("#141f4a"), alpha=88)
+               _rgb("#141f4a"), alpha=62)
     cv.polygon([(906, 88), (724, 88), (814, 936), (906, 936)],
-               _rgb("#141f4a"), alpha=88)
+               _rgb("#141f4a"), alpha=62)
     # bulb and its cone of light
     cv.polygon([(512, 128), (240, 700), (784, 700)], _rgb("#ffe9a8"), alpha=66)
     cv.ellipse(512, 140, 220, 96, _rgb("#ffedb3"), alpha=110)
-    for ra in (-0.9, -0.45, 0.0, 0.45, 0.9):
-        cv.line(512 + 52 * math.sin(ra), 132 + 40 * math.cos(ra) * 0.4,
-                512 + 86 * math.sin(ra), 132 + 62 * math.cos(ra) * 0.4,
+    for ra in (-0.85, -0.42, 0.42, 0.85):
+        cv.line(512 + 54 * math.sin(ra), 140 + 26 * math.cos(ra),
+                512 + 82 * math.sin(ra), 140 + 52 * math.cos(ra),
                 7, GOLD, alpha=200)
     outlined_ellipse(cv, 512, 132, 40, 30, _rgb("#ffe98a"), width=5)
     cv.ellipse(500, 122, 14, 9, WHITE, alpha=220)
@@ -283,10 +283,6 @@ def draw(cv):
     outlined_rrect(cv, 700, 218, 52, 84, 16, RED, width=5)
     cv.polygon([(712, 218), (740, 218), (734, 190), (718, 190)], RED)
     eyes(cv, 726, 258, 13, 8, lid=0.85)
-    # a crescent moon sticker on the fridge wall: it is the middle
-    # of the night and everyone here knows it
-    cv.circle(826, 176, 34, GOLD)
-    cv.circle(844, 164, 30, _rgb("#e9dcba"))
 
     # ---- Judge Milk, centre stage behind the bench
     # gable top + carton body
@@ -334,6 +330,8 @@ def draw(cv):
         cv.rect(px, 600, 14, 52, WOOD_D)
     outlined_ellipse(cv, 512, 624, 74, 24, GOLD, width=5)
     cv.circle(512, 624, 11, WOOD_D)
+    # the sounding block the carrot is about to hit
+    outlined_ellipse(cv, 668, 556, 44, 13, WOOD_D, width=4)
 
     # pickle bailiff, arms crossed, right of the bench
     outlined_ellipse(cv, 806, 566, 44, 104, PICKLE, width=6)
@@ -409,6 +407,8 @@ def draw(cv):
             look = -6 if row == 0 else -7
             eyes(cv, ex, ey - 4, 14, 10, look_x=look, look_y=-2)
             cv.ellipse(ex - 4, ey + er * 0.52, 8, 10, INK)  # shocked "o"
+            cv.ellipse(ex - er * 0.52, ey + er * 0.3, 9, 6, PINK, alpha=160)
+            cv.ellipse(ex + er * 0.44, ey + er * 0.3, 9, 6, PINK, alpha=160)
     outline_poly(cv, [(648, 852), (928, 852), (902, 922), (674, 922)],
                  CARTON, width=7)
     cv.rect(660, 866, 256, 16, CARTON_D)
